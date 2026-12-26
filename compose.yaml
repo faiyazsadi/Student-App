@@ -1,0 +1,15 @@
+# Runs the JavaFX app in a container and shows its window on your desktop (X11).
+# Linux:  xhost +local:docker   (once per login), then:  docker compose up --build
+# See README.md for Windows and macOS.
+services:
+  student-app:
+    build: .
+    image: student-app:latest
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+    # Run as your own user so students.db is owned by you, not root.
+    # Set HOST_UID/HOST_GID (shell or .env file) if `id -u` / `id -g` aren't 1000.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:ro   # access to the host's X server
+      - ./:/data                           # uses students.db in this project folder
