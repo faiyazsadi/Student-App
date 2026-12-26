@@ -36,3 +36,5 @@ build/
 
 ### Mac OS ###
 .DS_Store
+### SQLite database (local data, contains password hashes) ###
+students.db

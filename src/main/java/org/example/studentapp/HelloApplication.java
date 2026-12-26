@@ -1,19 +1,20 @@
 package org.example.studentapp;
 
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
-
-import java.io.IOException;
+import org.example.studentapp.db.Database;
 
 public class HelloApplication extends Application {
     @Override
-    public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("hello-view.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 320, 240);
-        stage.setTitle("Hello!");
-        stage.setScene(scene);
+    public void start(Stage stage) {
+        Database.initialize();
+
+        SceneManager.init(stage);
+        SceneManager.show("login-view.fxml", "Login");
+
+        stage.setMaximized(true);   // if the user presses Esc to leave full screen, keep a maximized window
+        stage.setFullScreen(true);
+        stage.setFullScreenExitHint("Press Esc to exit full screen");
         stage.show();
     }
 
