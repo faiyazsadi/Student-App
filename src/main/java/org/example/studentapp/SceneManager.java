@@ -27,10 +27,10 @@ public final class SceneManager {
         stage.setScene(scene);
     }
 
-    /** Loads an FXML page, shows it, and returns its controller (so you can pass data to it). */
+    /** Loads an FXML page from the view folder, shows it, and returns its controller (so you can pass data to it). */
     public static <T> T show(String fxml, String title) {
         try {
-            FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource(fxml));
+            FXMLLoader loader = new FXMLLoader(SceneManager.class.getResource("view/" + fxml));
             Parent root = loader.load();
             scene.setRoot(root);
             stage.setTitle("Student App - " + title);

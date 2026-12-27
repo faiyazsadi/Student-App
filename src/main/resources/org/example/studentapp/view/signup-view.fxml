@@ -10,7 +10,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.studentapp.SignupController">
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="org.example.studentapp.controller.SignupController">
     <VBox styleClass="card" spacing="10.0" maxWidth="460.0" maxHeight="-Infinity">
         <Label text="Student Sign Up" styleClass="title"/>
         <Label text="Create your student account." styleClass="subtitle"/>

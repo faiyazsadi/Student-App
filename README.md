@@ -172,15 +172,16 @@ src/main/java/org/example/studentapp/
 ├── HelloApplication.java      # entry point: opens the database, starts full screen on the login page
 ├── SceneManager.java          # switches between pages inside one window
 ├── Session.java               # the currently logged-in student
-├── LoginController.java       # login page logic
-├── SignupController.java      # signup page logic and validation
-├── DashboardController.java   # dashboard logic (profile, stats, table)
+├── controller/                # C: handles user actions on each page
+│   ├── LoginController.java       # login page logic
+│   ├── SignupController.java      # signup page logic and validation
+│   └── DashboardController.java   # dashboard logic (profile, stats, table)
+├── model/Student.java         # M: student data record
 ├── db/Database.java           # SQLite connection and table creation
 ├── db/StudentRepository.java  # all SQL queries
-├── model/Student.java         # student data record
 └── util/PasswordHasher.java   # PBKDF2 password hashing
 src/main/resources/org/example/studentapp/
-├── login-view.fxml, signup-view.fxml, dashboard-view.fxml   # page layouts
-└── styles.css                                               # shared styling
+├── view/                      # V: page layouts (login-view, signup-view, dashboard-view .fxml)
+└── styles.css                 # shared styling
 Dockerfile, compose.yaml, .dockerignore                      # Docker setup
 ```

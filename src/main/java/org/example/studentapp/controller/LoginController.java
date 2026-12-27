@@ -1,9 +1,11 @@
-package org.example.studentapp;
+package org.example.studentapp.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import org.example.studentapp.SceneManager;
+import org.example.studentapp.Session;
 import org.example.studentapp.db.StudentRepository;
 import org.example.studentapp.model.Student;
 

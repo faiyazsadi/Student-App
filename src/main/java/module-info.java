@@ -4,6 +4,6 @@ module org.example.studentapp {
     requires java.sql;
     requires org.xerial.sqlitejdbc;
 
-    opens org.example.studentapp to javafx.fxml;
+    opens org.example.studentapp.controller to javafx.fxml;
     exports org.example.studentapp;
 }
